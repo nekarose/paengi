@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<!-- © 2026 now,labs. All rights reserved. LICENSE.txt --><meta charset="utf-8"><title>팽이 대 지구</title>
+<meta name="claude:search" content="근육질 사나이가 팽이를 던지고 박자에 맞춰 채로 치는 버튼 하나짜리 3D 웹 게임 시제품. 팽이가 빨라질수록 마당에서 마을, 나라, 지구로 화면이 멀어지고, 끝내 땅을 뚫어 지구를 반으로 가른다. One-button rhythm spinning top game prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="박자에 맞춰 팽이를 치면 점점 빨라져 끝내 지구가 반으로 갈라지는 버튼 하나짜리 게임. 설치 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://nekarose.github.io/paengi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="팽이 대 지구">
+<meta property="og:description" content="박자에 맞춰 팽이를 치면 끝내 지구가 갈라집니다. 버튼 하나, 설치 없이 바로.">
+<meta property="og:url" content="https://nekarose.github.io/paengi/">
+<meta property="og:image" content="https://nekarose.github.io/paengi/share/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8fc9d2">
+<link rel="icon" href="share/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="share/icon-180.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#8fc9d2;color:#fff;font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.l{position:fixed;left:0;right:0;padding:0 20px;text-align:center;pointer-events:none;visibility:hidden;text-shadow:0 2px 0 #1d1420,0 0 10px #1d1420aa}
+.title #title,.title #tap,.aim #gauge,.aim #tap,.run #hud,.run #tap,.end #end{visibility:visible}
+#title{top:calc(env(safe-area-inset-top) + 126px);z-index:2}#title h1{margin:0;font-size:clamp(50px,14vw,96px);line-height:1;font-weight:900;letter-spacing:-.05em}#title p{margin:12px 0 0;font-size:18px;font-weight:700}
+#more-games{position:fixed!important;pointer-events:auto}
+#tap{bottom:calc(env(safe-area-inset-bottom) + max(6vh,62px));font-size:21px;font-weight:800;min-height:1.4em}
+#foot{display:none;left:0;right:auto;bottom:calc(env(safe-area-inset-bottom) + 6px);padding:0 calc(env(safe-area-inset-left) + 8px);z-index:3}.title #foot{display:flex;visibility:visible}#foot a{pointer-events:auto;min-height:44px;padding:0 9px;display:flex;align-items:center;color:#fff;font-size:14px;font-weight:600;text-underline-offset:3px}
+#hud{top:calc(env(safe-area-inset-top) + 14px);display:flex;justify-content:space-between;text-align:left;font-variant-numeric:tabular-nums}#hud b{display:block;font-size:30px;line-height:1.1;font-weight:900}#hud small{font-size:14px;font-weight:700}#hud div:last-child{text-align:right}
+#say{position:fixed;left:0;top:0;pointer-events:none;font-weight:900;font-size:34px;white-space:nowrap;text-shadow:0 2px 0 #1d1420,0 0 10px #1d1420aa;opacity:0}
+#big{top:24%;font-size:clamp(40px,12vw,84px);font-weight:900;letter-spacing:-.04em;visibility:visible;opacity:0}
+#gauge{bottom:calc(env(safe-area-inset-bottom) + max(6vh,62px) + 50px)}#gauge div{position:relative;height:26px;max-width:420px;margin:auto;border:3px solid #1d1420;border-radius:6px;background:linear-gradient(90deg,#3b6fb5,#f0c23c 35%,#e23a2a 46%,#e23a2a 54%,#f0c23c 65%,#3b6fb5)}#gauge i{position:absolute;top:-9px;bottom:-9px;left:0;width:8px;margin-left:-4px;border-radius:3px;background:#fff;box-shadow:0 0 0 3px #1d1420}
+#end{bottom:0;padding:90px 20px calc(env(safe-area-inset-bottom) + 6vh);background:linear-gradient(#0000,#120c1ce0 45%)}#e1{font-size:clamp(28px,7.4vw,50px);font-weight:900;letter-spacing:-.04em;line-height:1.2}#e2{margin:10px 0 20px;font-size:17px;font-weight:600;line-height:1.5}
+#go,#brag{pointer-events:auto;margin:0 5px 8px;min-height:54px;padding:0 28px;border:3px solid #1d1420;border-radius:8px;background:#e23a2a;color:#fff;font-family:inherit;font-size:20px;font-weight:900;cursor:pointer}#brag{background:#f6ecd0;color:#1d1420}#brag[hidden]{display:none}#go:focus-visible,#brag:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#snd{position:fixed;z-index:3;right:calc(env(safe-area-inset-right) + 12px);bottom:calc(env(safe-area-inset-bottom) + 12px);width:48px;height:48px;padding:11px;border:0;border-radius:8px;background:#1d142066;color:#fff;cursor:pointer}#snd svg{display:block}#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=true] .off{display:none}#snd:focus-visible{outline:3px solid #fff}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#8fc9d2;color:#1d1420;font-size:17px;font-weight:700;text-align:center;padding:24px;z-index:9}
+@media(orientation:landscape){#title{top:40px;text-align:left}#title h1{font-size:clamp(50px,6.4vw,84px)}#title p{max-width:32vw}}
+@media(max-height:460px){#title{top:22px;text-align:left}#title h1{font-size:50px}#title p{max-width:50vw}#e2{margin:6px 0 12px}#end{padding-top:50px}}
+</style></head><body class="title">
+<canvas id="c"></canvas>
+<div id="title" class="l"><h1 data-en="Top vs Earth">팽이 대 지구</h1><p data-en="Whip it on the beat until the Earth splits">박자에 맞춰 치면 끝내 지구가 갈라집니다</p></div>
+<div id="hud" class="l"><div><small data-en="Time">시간</small><b id="t">0.0</b></div><div><small data-en="Spin (RPM)">분당 회전수</small><b id="r">0</b></div></div>
+<div id="big" class="l"></div><div id="say"></div>
+<div id="gauge" class="l"><div><i id="pin"></i></div></div><div id="tap" class="l" data-en="Tap to start">눌러서 시작</div>
+<div id="foot" class="l"><a id="lang" href="?lang=en" data-en="한국어">English</a><a href="https://nekarose.github.io/madgames/privacy/" target="_blank" rel="noopener" data-en="Visit counting">방문 집계 안내</a></div>
+<div id="end" class="l"><div id="e1"></div><div id="e2"></div><button id="go" data-en="Spin again">다시 돌리기</button><button id="brag" data-en="Share result">기록 자랑하기</button></div>
+<button id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+<div id="load" data-en="Carving the top">팽이를 깎는 중</div>
+<script>{const q=new URLSearchParams(location.search).get("lang"),en=q?q!=="ko":!/^ko/i.test(navigator.language||"ko");if(document.documentElement.lang=en?"en":"ko",en){document.title="Top vs Earth";for(const e of document.querySelectorAll("[data-en]"))e.textContent=e.dataset.en;document.getElementById("lang").href="?lang=ko"}}</script>
+<script>addEventListener("error",e=>{const l=document.getElementById("load");l&&!(e.target.tagName==="SCRIPT"&&e.target.async)&&(l.textContent=document.documentElement.lang==="en"?"Could not draw the game. Please reload.":"화면을 그리지 못했습니다. 새로 고쳐 주세요.")},!0);</script>
+<script type="module" src="js/main.js"></script>
+<script data-goatcounter="https://nekarose.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script async src="https://nekarose.github.io/madgames/more.js" data-game="paengi" data-into="#title"></script>
+</body></html>
